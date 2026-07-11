@@ -304,12 +304,12 @@ sudo mv wl-clipboard-history /usr/bin/
 
 # Install wallpaper daemon
 install liblz4-dev
-swww_tag="v0.9.5"
-git clone -b $swww_tag https://github.com/LGFae/swww
-cd swww
+awww_tag="v0.21.1"
+git clone -b $awww_tag https://codeberg.org/LGFae/awww
+cd awww
 cargo build --release
-sudo mv target/release/swww /usr/bin
-sudo mv target/release/swww-daemon /usr/bin
+sudo mv target/release/awww /usr/bin
+sudo mv target/release/awww-daemon /usr/bin
 cd ..
 
 # Redshift (blue light blocker) for wayland
@@ -326,8 +326,8 @@ rm -fr ~/tmp
 
 # Prepare colors and set the first default wallpaper
 wallust run -s $SCRIPT_DIR/../assets/sddm-wallpaper.jpg
-swww-daemon &
-swww img $SCRIPT_DIR/../assets/sddm-wallpaper.jpg
+awww-daemon &
+awww img $SCRIPT_DIR/../assets/sddm-wallpaper.jpg
 
 echo ""
 echo "Stage 4 done, you can reboot system now."
