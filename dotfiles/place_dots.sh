@@ -32,7 +32,6 @@ function linkDotfile {
 mkdir -p ~/.config
 
 # Create symlink for a file/folder on a right in the folder on the left
-linkDotfile /home/$USER .config/Thunar
 linkDotfile /home/$USER .config/alacritty
 linkDotfile /home/$USER .config/fontconfig
 linkDotfile /home/$USER .config/gtk-3.0
