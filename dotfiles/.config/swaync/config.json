@@ -43,7 +43,6 @@
   "widgets": [
     "label",
     "buttons-grid",
-    "mpris",
     "title",
     "dnd",
     "notifications"
@@ -60,10 +59,6 @@
     "label": {
       "max-lines": 1,
       "text": " "
-    },
-    "mpris": {
-      "image-size": 96,
-      "image-radius": 12
     },
     "volume": {
       "label": "󰕾",

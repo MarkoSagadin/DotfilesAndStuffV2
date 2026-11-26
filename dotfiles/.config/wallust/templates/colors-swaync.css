@@ -1,5 +1,11 @@
- /* wallust template - colors-swaync */
+/* wallust template - colors-swaync */
+/* Same palette as waybar (colors-waybar.css), opaque enough to read text on. */
 
-@define-color background alpha({{color1 | darken(0.5)}}, 0.5);
-@define-color background_lighter alpha({{color1 | darken(0.2)}}, 0.5);
-@define-color background_lighter2  alpha({{color1 | lighten(0.3)}}, 0.5);
+@define-color foreground {{foreground}};
+@define-color foreground_dim alpha({{foreground}}, 0.7);
+@define-color accent {{color11}};
+@define-color accent_dim {{color11 | darken(0.3)}};
+
+@define-color background alpha({{color9 | darken(0.3)}}, 0.95);
+@define-color background_lighter alpha({{color9}}, 0.95);
+@define-color background_lighter2 {{color9 | lighten(0.3)}};
