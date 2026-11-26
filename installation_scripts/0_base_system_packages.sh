@@ -73,7 +73,8 @@ if [ "$DISTRO" = "MANJARO" ]; then
         firefox \
         cmake \
         npm \
-        fastfetch
+        fastfetch \
+        imagemagick # needed by wallust to read wallpapers
 else
     # Needed for latest cmake binary
     wget https://apt.kitware.com/kitware-archive.sh
