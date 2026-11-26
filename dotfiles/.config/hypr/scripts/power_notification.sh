@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
 export XAUTHORITY=~/.Xauthority
 export DISPLAY=:0
@@ -15,9 +15,7 @@ else
 
 fi
 
-notify-send.py -a "System" "Power" \
-	"$MESSAGE" \
-	--hint string:image-path:file://home/${USER}/.config/icons/${ICON_FILE}.png
+notify-send -a "System" -i "$HOME/.config/icons/${ICON_FILE}.png" "Power" "$MESSAGE"
 
 # Without --server flag it does not start the sound from the udev rule.
 /usr/bin/sudo -u $USER /usr/bin/paplay \
