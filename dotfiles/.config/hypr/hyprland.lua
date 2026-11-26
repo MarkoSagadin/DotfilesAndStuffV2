@@ -35,7 +35,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd(scripts .. "/resetxdgportal.sh") -- reset XDPH for screenshare
     hl.exec_cmd("awww-daemon")
 
-    hl.exec_cmd("/usr/lib/policykit-1/polkit-agent-helper-1")
+    hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
 
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
