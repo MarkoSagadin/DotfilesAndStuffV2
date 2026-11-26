@@ -27,7 +27,7 @@ current_monitor=$(hyprctl -j activeworkspace | jq .monitor | tr -d '"')
 # terminal sequences (aka. terminal colors)
 wallust run --skip-sequences $RANDOM_PIC
 
-swww img $SWWW_PARAMS $RANDOM_PIC
+awww img $SWWW_PARAMS $RANDOM_PIC
 
 # Restart programs to refresh new theme
 swaync-client -rs
