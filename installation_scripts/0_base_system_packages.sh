@@ -135,6 +135,9 @@ else
     rm llvm.sh
 fi
 
+# Compressed swap in RAM
+./support_scripts/setup_zram.sh
+
 echo ""
 echo "##########################################"
 echo "Stage 0 was installed"

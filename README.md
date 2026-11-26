@@ -32,8 +32,9 @@ Suitable both for Ubuntu Server and Manjaro.
 The following scripts you can find in `installation_scripts` folder:
 
 - `0_base_system_packages.sh` - Installs basic system packages suitable for
-  general development on the Linux machine. Optional for Ubuntu: remove Snap and
-  install Firefox as `deb` package.
+  general development on the Linux machine and sets up zram (compressed swap in
+  RAM, see `support_scripts/setup_zram.sh`). Optional for Ubuntu: remove Snap
+  and install Firefox as `deb` package.
 
 - `1_terminal_setup.sh` - Installs several tools, plugins and fonts, that in
   combination with dotfiles make working in terminal a nice experience. After
