@@ -1,0 +1,18 @@
+# Stable, colon-free aliases for the two GPUs in this laptop.
+#
+# Why this exists:
+#   Hyprland/aquamarine's AQ_DRM_DEVICES is a COLON-separated list. The stock
+#   /dev/dri/by-path/ names contain colons themselves (pci-0000:06:00.0-card),
+#   so aquamarine splits them mid-path, finds no GPUs, and aborts with
+#   "Cannot open backend: no allocator available".
+#   Meanwhile /dev/dri/cardN numbering is not stable across boots.
+#   These aliases are both stable and colon-free.
+#
+# Install to: /etc/udev/rules.d/61-gpu-alias.rules
+# Consumed by: AQ_DRM_DEVICES in ~/.config/hypr/hyprland.lua
+#
+#   0000:06:00.0 = AMD Renoir iGPU  -> drives eDP-1 (laptop panel), boot_vga
+#   0000:01:00.0 = NVIDIA GTX 1650Ti -> drives HDMI-A-1 / DP outputs
+
+SUBSYSTEM=="drm", KERNEL=="card*", KERNELS=="0000:06:00.0", SYMLINK+="dri/amdgpu"
+SUBSYSTEM=="drm", KERNEL=="card*", KERNELS=="0000:01:00.0", SYMLINK+="dri/nvidiagpu"
