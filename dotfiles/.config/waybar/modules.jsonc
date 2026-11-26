@@ -140,10 +140,10 @@
             ]
         },
         "scroll-step":5.0,
-        "on-click":"~/.config/hypr/scripts/volumecontrol.sh -o m",
+        "on-click":"wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
         "on-click-right":"pavucontrol",
-        "on-scroll-up":"~/.config/hypr/scripts/volumecontrol.sh -o d",
-        "on-scroll-down":"~/.config/hypr/scripts/volumecontrol.sh -o i",
+        "on-scroll-up":"wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+        "on-scroll-down":"wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+",
         "smooth-scrolling-threshold":1
     },
     "hyprland/workspaces":{

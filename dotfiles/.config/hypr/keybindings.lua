@@ -62,9 +62,9 @@ hl.bind("CTRL + SHIFT + Print", hl.dsp.exec_cmd(flameshot .. " gui --raw | wl-co
 
 -- Audio / brightness (locked + repeating, like the old bindel)
 local lr = { locked = true, repeating = true }
-hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd(scripts .. "/volumecontrol.sh -o d"), lr)
-hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd(scripts .. "/volumecontrol.sh -o i"), lr)
-hl.bind("XF86AudioMute",         hl.dsp.exec_cmd(scripts .. "/volumecontrol.sh -o m"), lr)
+hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), lr)
+hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"), lr)
+hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), lr)
 hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd(scripts .. "/brightnesscontrol.sh i"), lr)
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(scripts .. "/brightnesscontrol.sh d"), lr)
 
