@@ -8,20 +8,19 @@ check_distro
 # Common
 
 # Neovim tooling - linters, formatters
-pip install pynvim --break-system-packages
-pip install neovim --break-system-packages
 cargo install tree-sitter-cli
 
 if [ "$DISTRO" = "MANJARO" ]; then
     # Manjaro specific
-    install neovim
+    install neovim python-pynvim
 else
     # Ubuntu specific
-    NVIM_TAG="v0.12.3"
-    curl -LO https://github.com/neovim/neovim/releases/download/$NVIM_TAG/nvim-linux64.tar.gz
-    sudo rm -rf /opt/nvim
-    sudo tar -C /opt -xzf nvim-linux64.tar.gz
-    rm nvim-linux64.tar.gz
+    install python3-pynvim
+
+    curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz
+    sudo rm -rf /opt/nvim-linux-x86_64
+    sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz
+    rm nvim-linux-x86_64.tar.gz
 fi
 
 echo ""

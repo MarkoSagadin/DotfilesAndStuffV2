@@ -1,2 +1,5 @@
 #! /usr/bin/env bash
-echo "*/5 * * * * ~/.config/scripts/battery_alert.sh" | crontab -
+
+# Run the battery notification script every 5 minutes.
+# Note: this replaces the whole user crontab.
+echo "*/5 * * * * ~/.config/hypr/scripts/battery_alert.sh" | crontab -

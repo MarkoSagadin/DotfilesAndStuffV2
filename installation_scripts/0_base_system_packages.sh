@@ -27,7 +27,7 @@ fi
 install curl \
     git \
     tmux \
-    xclip \
+    wl-clipboard \
     tree \
     make \
     gcc-multilib \
@@ -40,13 +40,11 @@ install curl \
     minicom \
     picocom \
     python3 \
-    neofetch \
     bison \
     htop \
     ccache \
     dfu-util \
     zathura \
-    xdotool \
     gperf \
     file \
     fzf \
@@ -74,7 +72,8 @@ if [ "$DISTRO" = "MANJARO" ]; then
         nodejs \
         firefox \
         cmake \
-        npm
+        npm \
+        fastfetch
 else
     # Needed for latest cmake binary
     wget https://apt.kitware.com/kitware-archive.sh
@@ -96,16 +95,21 @@ else
 
     rm kitware-archive*
 
+    # fastfetch is not in the Ubuntu 24.04 repos
+    sudo add-apt-repository ppa:zhangsongcui3371/fastfetch -y
+    install fastfetch
+
     pipx ensurepath
 
-    # Install a recent golang, cause apt version is veeery old
-    wget https://go.dev/dl/go1.23.3.linux-amd64.tar.gz
+    # Install the latest golang, cause apt version is veeery old
+    GO_VERSION=$(curl -fsSL 'https://go.dev/VERSION?m=text' | head -n1)
+    wget "https://go.dev/dl/${GO_VERSION}.linux-amd64.tar.gz"
     sudo rm -rf /usr/local/go
-    sudo tar -C /usr/local -xzf go1.23.3.linux-amd64.tar.gz
-    rm go1.23.3.linux-amd64.tar.gz
+    sudo tar -C /usr/local -xzf "${GO_VERSION}.linux-amd64.tar.gz"
+    rm "${GO_VERSION}.linux-amd64.tar.gz"
 
-    # Same here, npm will also get installed
-    curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+    # Same here, current LTS, npm will also get installed
+    curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
     install nodejs
 
     # Same here, install latest lua
@@ -131,7 +135,7 @@ else
     # LLVM tooling, like clang-tidy, clang-format, clang-sa
     wget https://apt.llvm.org/llvm.sh
     chmod +x llvm.sh
-    sudo ./llvm.sh 18 all # Install all packages, version 18
+    sudo ./llvm.sh all # Install all packages, latest stable version
     rm llvm.sh
 fi
 

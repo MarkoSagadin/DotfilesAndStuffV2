@@ -1,9 +1,9 @@
 ACTION=="change", SUBSYSTEM=="power_supply", \
 ATTR{type}=="Mains", ATTR{online}=="0", \
 ENV{DISPLAY}=":0", ENV{XAUTHORITY}="/home/skobec/.Xauthority" \
-RUN+="/usr/bin/su skobec -c '~/.config/scripts/power_notification.sh unplugged'"
+RUN+="/usr/bin/su skobec -c '~/.config/hypr/scripts/power_notification.sh unplugged'"
 
 ACTION=="change", SUBSYSTEM=="power_supply", \
 ATTR{type}=="Mains", ATTR{online}=="1", \
 ENV{DISPLAY}=":0", ENV{XAUTHORITY}="/home/skobec/.Xauthority" \
-RUN+="/usr/bin/su skobec -c '~/.config/scripts/power_notification.sh plugged'"
+RUN+="/usr/bin/su skobec -c '~/.config/hypr/scripts/power_notification.sh plugged'"

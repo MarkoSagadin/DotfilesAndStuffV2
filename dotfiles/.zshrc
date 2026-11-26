@@ -61,14 +61,15 @@ alias ......="cd ../../../../.."
 
 # Consolidated PATH (deduplicated)
 export PATH=$HOME/.local/bin:$HOME/bin:$PATH
-export PATH=$PATH:$HOME/.local/share/gem/ruby/3.0.0/bin
+# User gems of the newest installed Ruby (path changes with every Ruby version)
+gem_bin=($HOME/.local/share/gem/ruby/*/bin(N[-1]))
+(( $#gem_bin )) && export PATH=$PATH:$gem_bin[1]
+unset gem_bin
 export PATH=$PATH:$HOME/.cargo/bin
 export PATH=$PATH:/usr/local/go/bin
 export PATH=$PATH:$HOME/go/bin
-export PATH=$PATH:/usr/java/jre1.8.0_401/bin
-export PATH=$PATH:$HOME/.local/share/nvim/lsp_servers/clangd/clangd/bin
 export PATH=$PATH:$HOME/.local/share/coursier/bin
-export PATH=$PATH:/opt/nvim-linux64/bin
+export PATH=$PATH:/opt/nvim-linux-x86_64/bin
 
 export PRETTIERD_DEFAULT_CONFIG="~/.prettierrc"
 

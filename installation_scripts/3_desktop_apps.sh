@@ -9,7 +9,7 @@ mkdir -p ~/tmp
 cd ~/tmp
 
 if [ "$DISTRO" = "MANJARO" ]; then
-    installyay spotify slack-desktop otii nrf5x-command-line-tools nrfconnect-appimage
+    installyay spotify slack-desktop otii nrfutil nrfconnect-appimage
 
 else
     # Ubuntu specific

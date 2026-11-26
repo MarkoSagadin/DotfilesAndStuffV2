@@ -6,10 +6,8 @@ set -euo pipefail
 check_distro
 
 #Common
-# Cargo was probably installed in the same session, source it to activate it
-source $HOME/.cargo/env
 
-install zsh
+install zsh eza git-absorb
 
 # Install tmux plugin manager and install all plugins, this file should kept
 # out of git.
@@ -27,7 +25,7 @@ rm -fr ~/tmp
 mkdir -p ~/tmp
 cd ~/tmp
 
-wget https://github.com/ryanoasis/nerd-fonts/releases/download/v3.3.0/Meslo.zip
+wget https://github.com/ryanoasis/nerd-fonts/releases/latest/download/Meslo.zip
 unzip Meslo.zip -d ~/.fonts
 rm -fr Meslo.zip
 
@@ -54,31 +52,22 @@ cp *.ttf ~/.fonts
 cd ..
 rm -fr MaterialDesign-Font
 
-# Eza tool, replacement for ls
-cargo install eza
-
 # Update new fonts
 fc-cache -fv
 
-# Not related to development, but it makes life easier when learning new commands
-pipx install tldr
-
-# # Install git-absorb
-GIT_ABSORB_VERSION=0.6.16
-GIT_ABSORB_NAME=git-absorb-${GIT_ABSORB_VERSION}-x86_64-unknown-linux-musl
-GIT_ABSORB_URL=https://github.com/tummychow/git-absorb/releases/download
-wget --output-document git-absorb.tar.gz \
-    ${GIT_ABSORB_URL}/${GIT_ABSORB_VERSION}/${GIT_ABSORB_NAME}.tar.gz
-tar zxfv git-absorb.tar.gz
-sudo cp ${GIT_ABSORB_NAME}/git-absorb /usr/bin/
-rm -rf ${GIT_ABSORB_NAME} git-absorb.tar.gz
-
 if [ "$DISTRO" = "MANJARO" ]; then
     # Manjaro specific
-    install alacritty ripgrep fd clang
+    install alacritty ripgrep fd clang tldr
     installyay diff-so-fancy
 else
     # Ubuntu specific
+    # Rustup was installed in stage 0, in the same session cargo is not on the
+    # PATH yet. Manjaro uses the rust package and has no such file.
+    source "$HOME/.cargo/env"
+
+    # Not related to development, but it makes life easier when learning new commands
+    pipx install tldr
+
     sudo add-apt-repository ppa:aos1/diff-so-fancy -y
     sudo apt-get update
     install diff-so-fancy ripgrep fd-find
