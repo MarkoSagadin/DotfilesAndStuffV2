@@ -24,6 +24,9 @@ function linkDotfile {
         $asRoot mv "${dest}" "${dest}.${dateStr}"
     fi
 
+    # Parent folders of single-file links (e.g. ~/.config/herdr) may not exist yet
+    $asRoot mkdir -p "$(dirname "${dest}")"
+
     echo "Creating new symlink: ${dest}"
     $asRoot ln -s "${dotfilesDir}/${2}" "${dest}"
 }
@@ -32,30 +35,33 @@ function linkDotfile {
 mkdir -p ~/.config
 
 # Create symlink for a file/folder on a right in the folder on the left
-linkDotfile /home/$USER .config/alacritty
-linkDotfile /home/$USER .config/fontconfig
-linkDotfile /home/$USER .config/gtk-3.0
-linkDotfile /home/$USER .config/hypr
-linkDotfile /home/$USER .config/icons
-linkDotfile /home/$USER .config/nvim
-linkDotfile /home/$USER .config/rofi
-linkDotfile /home/$USER .config/swaync
-linkDotfile /home/$USER .config/vale-styles
-linkDotfile /home/$USER .config/wallust
-linkDotfile /home/$USER .config/waybar
-linkDotfile /home/$USER .config/wlsunset
-linkDotfile /home/$USER .config/zathura
-linkDotfile /home/$USER .config/zellij
-linkDotfile /home/$USER .icons
-linkDotfile /home/$USER .gitconfig
-linkDotfile /home/$USER .prettierrc
-linkDotfile /home/$USER .ssh
-linkDotfile /home/$USER .tmux.conf
-linkDotfile /home/$USER .vimrc
-linkDotfile /home/$USER .zshrc
-linkDotfile /home/$USER .vale.ini
-
-linkDotfile /etc/udev/rules.d 99-charging_notification.rules
-linkDotfile /etc/udev/rules.d 61-gpu-alias.rules
-
-"${dotfilesDir}/setup_cron.sh"
+linkDotfile "$HOME" .config/ghostty
+# Only config.toml: herdr keeps its own state (plugins, socket) in that folder
+linkDotfile "$HOME" .config/herdr/config.toml
+# Only settings.ini: GTK apps write bookmarks (and other state) into these folders.
+# An older version of this script linked the whole gtk-3.0 folder, undo that.
+if [ -h "$HOME/.config/gtk-3.0" ]; then
+    rm "$HOME/.config/gtk-3.0"
+fi
+linkDotfile "$HOME" .config/gtk-3.0/settings.ini
+linkDotfile "$HOME" .config/gtk-4.0/settings.ini
+linkDotfile "$HOME" .config/hypr
+linkDotfile "$HOME" .config/luciole
+linkDotfile "$HOME" .config/nvim
+linkDotfile "$HOME" .config/rofi
+linkDotfile "$HOME" .config/swaync
+linkDotfile "$HOME" .config/swayosd
+linkDotfile "$HOME" .config/systemd/user/power-monitor.service
+linkDotfile "$HOME" .config/uwsm
+linkDotfile "$HOME" .config/vale-styles
+linkDotfile "$HOME" .config/wallust
+linkDotfile "$HOME" .config/waybar
+linkDotfile "$HOME" .config/wlsunset
+linkDotfile "$HOME" .config/zathura
+linkDotfile "$HOME" .gitconfig
+linkDotfile "$HOME" .prettierrc
+linkDotfile "$HOME" .ssh/config
+linkDotfile "$HOME" .tmux.conf
+linkDotfile "$HOME" .vimrc
+linkDotfile "$HOME" .zshrc
+linkDotfile "$HOME" .vale.ini

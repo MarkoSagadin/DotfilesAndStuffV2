@@ -1,9 +1,3 @@
-[user]
-	email = marko.sagadin42@gmail.com
-	name = MarkoSagadin
-	mail = marko.sagadin42@gmail.com
-[credential]
-	helper = store
 [alias]
     plog = "log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit"
     plog2 = "log --all --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit"
@@ -47,6 +41,6 @@
     updateRefs = true
 	autosquash = true
 [include]
-    # A local gitconfig, outside of version control.
-    # If the file doesn't exist it is silently ignored
+    # Per-machine settings (name, email, credentials), outside of version
+    # control, see README. If the file doesn't exist it is silently ignored.
     path = ~/.gitconfig-local
