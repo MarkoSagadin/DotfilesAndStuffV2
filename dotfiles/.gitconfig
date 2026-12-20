@@ -40,6 +40,12 @@
 [rebase]
     updateRefs = true
 	autosquash = true
+[credential "https://github.com"]
+	helper =
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/usr/bin/gh auth git-credential
 [include]
     # Per-machine settings (name, email, credentials), outside of version
     # control, see README. If the file doesn't exist it is silently ignored.
