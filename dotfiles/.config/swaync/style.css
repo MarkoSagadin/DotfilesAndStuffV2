@@ -3,7 +3,7 @@
 * {
   all: unset;
   font-size: 16px;
-  font-family: "SF Pro";
+  font-family: "SF Pro Text";
   transition: 200ms;
 }
 
@@ -274,73 +274,6 @@ slider {
   background: @background_lighter2;
   border-radius: 8px;
   border: 1px solid @background_lighter2;
-}
-
-.widget-mpris .widget-mpris-player {
-  background: @background_lighter;
-  padding: 7px;
-}
-
-.widget-mpris .widget-mpris-title {
-  font-size: 1.2rem;
-}
-
-.widget-mpris .widget-mpris-subtitle {
-  font-size: 0.8rem;
-}
-
-.widget-menubar > box > .menu-button-bar > button > label {
-  font-size: 3rem;
-  padding: 0.5rem 2rem;
-}
-
-.widget-menubar > box > .menu-button-bar > :last-child {
-  color: #ed8796;
-}
-
-.power-buttons button:hover,
-.powermode-buttons button:hover,
-.screenshot-buttons button:hover {
-  background: @background_lighter;
-}
-
-.control-center .widget-label > label {
-  color: @foreground;
-  font-size: 2rem;
-}
-
-.widget-buttons-grid {
-  padding-top: 1rem;
-}
-
-.widget-buttons-grid > flowbox > flowboxchild > button label {
-  font-size: 2.5rem;
-}
-
-.widget-volume {
-  padding-top: 1rem;
-}
-
-.widget-volume label {
-  font-size: 1.5rem;
-  color: @accent;
-}
-
-.widget-volume trough highlight {
-  background: @accent;
-}
-
-.widget-backlight trough highlight {
-  background: #eed49f;
-}
-
-.widget-backlight label {
-  font-size: 1.5rem;
-  color: #eed49f;
-}
-
-.widget-backlight .KB {
-  padding-bottom: 1rem;
 }
 
 .image {

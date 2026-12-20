@@ -1,0 +1,44 @@
+# wallust template - colors-luciole
+# Same palette as rofi/waybar/swaync: color9 is the main colour, color11 the second.
+# Luciole reloads this file live. Key reference:
+# https://github.com/noctalia-dev/luciole/blob/main/docs/user/theming.md
+
+# [colors] is used by color_scheme = "auto" (the default)
+[colors]
+primary = "{{color9}}"
+on_primary = "{{foreground}}"
+primary_container = "{{color9 | darken(0.3)}}"
+on_primary_container = "{{foreground}}"
+
+secondary = "{{color11}}"
+on_secondary = "{{foreground}}"
+secondary_container = "{{color11 | darken(0.3)}}"
+on_secondary_container = "{{foreground}}"
+
+tertiary = "{{color13}}"
+on_tertiary = "{{color13 | darken(0.7)}}"
+tertiary_container = "{{color13 | darken(0.3)}}"
+on_tertiary_container = "{{foreground}}"
+
+# Errors stay red whatever the wallpaper
+error = "#ffb4ab"
+on_error = "#690005"
+error_container = "#93000a"
+on_error_container = "#ffdad6"
+
+# Backgrounds, darkest to lightest
+surface = "{{color9 | darken(0.7)}}"
+surface_container_low = "{{color9 | darken(0.65)}}"
+surface_container = "{{color9 | darken(0.6)}}"
+surface_container_high = "{{color9 | darken(0.5)}}"
+surface_container_highest = "{{color9 | darken(0.4)}}"
+
+on_surface = "{{foreground}}"
+on_surface_variant = "{{foreground | darken(0.3)}}"
+outline_variant = "{{color9 | darken(0.3)}}"
+
+hover = "{{color9}}{{ 30 | alpha_hexa }}"
+on_hover = "{{foreground}}"
+
+shadow = "#000000"
+scrim = "#000000"

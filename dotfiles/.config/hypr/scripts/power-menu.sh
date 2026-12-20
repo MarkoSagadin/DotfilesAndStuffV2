@@ -32,11 +32,10 @@ $reboot)
     systemctl reboot
     ;;
 $lock)
-    hyprlock
+    loginctl lock-session # hypridle runs hyprlock (and avoids a second one)
     ;;
 $suspend)
-    mpc -q pause
-    amixer set Master mute
+    playerctl --all-players pause
     systemctl suspend
     ;;
 $logout)

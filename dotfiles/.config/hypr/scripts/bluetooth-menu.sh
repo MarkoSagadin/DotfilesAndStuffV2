@@ -14,7 +14,7 @@
 # Thanks to x70b1 (https://github.com/polybar/polybar-scripts/tree/master/polybar-scripts/system-bluetooth-bluetoothctl)
 #
 # Depends on:
-#   Arch repositories: rofi, bluez-utils (contains bluetoothctl)
+#   rofi, bluez (bluetoothctl)
 
 # Constants
 goback="Back"
@@ -177,34 +177,6 @@ toggle_trust() {
     fi
 }
 
-# Prints a short string with the current bluetooth status
-# Useful for status bars like polybar, etc.
-print_status() {
-    if power_on; then
-        printf " 󰂯"
-
-        mapfile -t paired_devices < <(bluetoothctl paired-devices | grep Device | cut -d ' ' -f 2)
-        counter=0
-
-        for device in "${paired_devices[@]}"; do
-            if device_connected $device; then
-                device_alias=$(bluetoothctl info $device | grep "Alias" | cut -d ' ' -f 2-)
-
-                if [ $counter -gt 0 ]; then
-                    printf ", %s" "$device_alias"
-                else
-                    printf "%s" "$device_alias"
-                fi
-
-                ((counter++))
-            fi
-        done
-        printf "\n"
-    else
-        echo " 󰂯"
-    fi
-}
-
 # A submenu for a specific device that allows connecting, pairing, and trusting
 device_menu() {
     device=$1
@@ -224,7 +196,7 @@ device_menu() {
     options="$connected\n$paired\n$trusted\n$goback\nExit"
 
     # Open rofi menu, read chosen option
-    chosen="$(echo -e "$options" | $rofi_command "$device_name")"
+    chosen="$(echo -e "$options" | $rofi_command -p "$device_name")"
 
     # Match chosen option to command
     case $chosen in
@@ -273,7 +245,7 @@ show_menu() {
     fi
 
     # Open rofi menu, read chosen option
-    chosen="$(echo -e "$options" | $rofi_command)"
+    chosen="$(echo -e "$options" | $rofi_command -p "$bt_icon")"
 
     # Match chosen option to command
     case $chosen in
@@ -293,7 +265,8 @@ show_menu() {
         toggle_pairable
         ;;
     *)
-        device=$(bluetoothctl devices | grep "$chosen")
+        # Exact name match: grep "AirPods" would also match "AirPods Pro"
+        device=$(bluetoothctl devices | awk -v name="$chosen" '{line=$0; $1=$2=""; sub(/^  /,""); if ($0==name) {print line; exit}}')
         # Open a submenu if a device is selected
         if [[ $device ]]; then device_menu "$device"; fi
         ;;
@@ -302,14 +275,8 @@ show_menu() {
 
 THEME=~/.config/rofi/bluetooth_menu.rasi
 # Rofi command to pipe into, can add any options here
-rofi_command="rofi -dmenu -theme $THEME -no-fixed-num-lines -i -p "
-# rofi_command="rofi -dmenu -no-fixed-num-lines -i -p"
+bt_icon=""
+# -p (prompt) is added per menu: the icon for the main menu, the device name in a submenu
+rofi_command="rofi -dmenu -theme $THEME -i"
 
-case "$1" in
---status)
-    print_status
-    ;;
-*)
-    show_menu
-    ;;
-esac
+show_menu

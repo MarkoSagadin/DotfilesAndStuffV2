@@ -7,7 +7,7 @@
     font-big:       "LigaSFMono Nerd Font Bold 40";
     font-xxl:       "LigaSFMono Nerd Font Bold 70";
     font-xxxl:      "LigaSFMono Nerd Font Bold 100";
-    icon-theme:     "WhiteSur";
+    icon-theme:     "kora";  /* installed by the 26.04 install script */
 
     margin: 0;
     padding: 0;

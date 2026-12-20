@@ -1,0 +1,12 @@
+# Luciole file manager. Luciole never writes this file; changes made in its
+# Settings window go to settings.toml (not tracked) and override these values.
+# Docs: https://github.com/noctalia-dev/luciole/blob/main/docs/user/configuration.md
+schema_version = 1
+
+[browser]
+# Used for "Open Terminal Here", "Run in Terminal" and terminal apps.
+terminal_command = "ghostty"
+
+# See-through window background so Hyprland blurs what's behind it
+# (0 = clear, 1 = opaque). Menus and dialogs stay opaque.
+background_opacity = 0.8

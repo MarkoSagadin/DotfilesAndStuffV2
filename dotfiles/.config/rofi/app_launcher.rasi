@@ -71,6 +71,7 @@ element {
 
     margin: 0px 10px;
     padding: 8px 16px;
+    spacing: 14px; /* gap between icon and name */
 }
 
 

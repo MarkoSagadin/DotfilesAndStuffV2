@@ -30,7 +30,7 @@ WIFI_MENU_THEME=~/.config/rofi/wifi_menu.rasi
 WIFI_PASSWORD_THEME=~/.config/rofi/wifi_password.rasi
 
 # display menu; store user choice
-CHENTRY=$(echo -e "$CHOICE" | uniq -u | rofi -dmenu -selected-row 1 -p  -theme $WIFI_MENU_THEME)
+CHENTRY=$(echo -e "$CHOICE" | awk '!seen[$0]++' | rofi -dmenu -selected-row 1 -p  -theme $WIFI_MENU_THEME)
 # store selected SSID
 CHSSID=$(echo "$CHENTRY" | sed 's/\s\{2,\}/\|/g' | awk -F "|" '{print $1}')
 
@@ -46,20 +46,15 @@ elif [ "$CHENTRY" = "$SCAN_WIFI" ]; then
     exec $(realpath -s $0)
 else
     # get list of known connections
-    KNOWNCON=$(nmcli connection show)
-
-    # If the connection is already in use, then this will still be able to get the SSID
-    if [ "$CHSSID" = "*" ]; then
-        CHSSID=$(echo "$CHENTRY" | sed 's/\s\{2,\}/\|/g' | awk -F "|" '{print $3}')
-    fi
+    KNOWNCON=$(nmcli -g NAME connection show)
 
     # Parses the list of preconfigured connections to see if it already contains the chosen SSID. This speeds up the connection process
-    if [[ $(echo "$KNOWNCON" | grep "$CHSSID") = "$CHSSID" ]]; then
+    if grep -Fxq -- "$CHSSID" <<<"$KNOWNCON"; then
         nmcli con up "$CHSSID"
     else
         if [[ "$CHENTRY" =~ "" ]]; then
             WIFIPASS=$(echo " Press Enter if network is saved" |
-                rofi -dmenu -lines 1 -p 󰏫 -theme $WIFI_PASSWORD_THEME)
+                rofi -dmenu -p 󰏫 -theme $WIFI_PASSWORD_THEME)
         fi
         if nmcli dev wifi con "$CHSSID" password "$WIFIPASS"; then
             notify-send 'Connection successful'
