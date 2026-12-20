@@ -1,0 +1,13 @@
+# Charger plugged/unplugged and low/full battery notifications.
+# Linked by place_dots.sh, enabled by the 26.04 install script.
+[Unit]
+Description=Charger and battery notifications
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=%h/.config/hypr/scripts/power_monitor.sh
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target
