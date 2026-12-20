@@ -1,27 +1,18 @@
 {
     "backlight":{
         "interval":2,
-        "align":0,
-        "rotate":0,
         "format":"{icon} {percent}%",
         "format-icons":[
             "󰃞",
             "󰃟",
             "󰃠"
         ],
-        "icon-size":10,
-        "on-click":"",
-        "on-click-middle":"",
-        "on-click-right":"",
-        "on-update":"",
-        "on-scroll-up":"~/.config/hypr/scripts/brightnesscontrol.sh d",
-        "on-scroll-down":"~/.config/hypr/scripts/brightnesscontrol.sh i",
+        "on-scroll-up":"swayosd-client --brightness -5 --min-brightness 2",
+        "on-scroll-down":"swayosd-client --brightness +5",
         "smooth-scrolling-threshold":1
     },
     "battery":{
         "interval":5,
-        "align":0,
-        "rotate":0,
         "full-at":100,
         "design-capacity":false,
         "states":{
@@ -32,7 +23,6 @@
         "format":"{icon} {capacity}%",
         "format-charging":" {capacity}%",
         "format-plugged":"󱘖 {capacity}%",
-        "format-alt-click":"click",
         "format-full":"{icon} Full",
         "format-alt":"{icon} {time}",
         "format-icons":[
@@ -74,7 +64,6 @@
     "cpu":{
         "format":" {usage}%",
         "interval":1,
-        "format-alt-click":"click",
         "format-alt":" {usage:>2}% {icon0}{icon1}{icon2}{icon3}",
         "format-icons":[
             "▁",
@@ -86,13 +75,10 @@
             "▇",
             "█"
         ],
-        "on-click-right":"alacritty --title btop -e 'htop'"
+        "on-click-right":"ghostty --title=htop -e htop"
     },
     "disk":{
         "interval":30,
-        "format":"󰋊",
-        "path":"/",
-        "format-alt-click":"click",
         "format":"{percentage_used}% 󰋊",
         "tooltip":true,
         "tooltip-format":"{used} used out of {total} on {path} ({percentage_used}%)"
@@ -101,23 +87,17 @@
         "format-critical":"{temperatureC}°C ",
         "format":"{temperatureC}°C "
     },
-    "hyprland/window":{
-        "format":"{}",
-        "max-length":360,
-        "separate-outputs":true
-    },
     "hyprland/language":{
         "format":"{short}",
-        "on-click":"hyprctl switchxkblayout at-translated-set-2-keyboard next"
+        "on-click":"hyprctl switchxkblayout current next"
     },
     "memory":{
         "interval":10,
         "format":"󰾆 {used:0.1f}GB",
         "format-alt":"󰾆 {percentage}%",
-        "format-alt-click":"click",
         "tooltip":true,
         "tooltip-format":"{used:0.1f}GB/{total:0.1f}GB",
-        "on-click-right":"alacritty --title btop -e 'htop'"
+        "on-click-right":"ghostty --title=htop -e htop"
     },
     "pulseaudio":{
         "format":"{icon} {volume}%",
@@ -134,47 +114,28 @@
                 "",
                 "󰖀",
                 "󰕾"
-            ],
-            "ignored-sinks":[
-                "Easy Effects Sink"
             ]
         },
-        "scroll-step":5.0,
-        "on-click":"wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "ignored-sinks":[
+            "Easy Effects Sink"
+        ],
+        "on-click":"swayosd-client --output-volume mute-toggle",
         "on-click-right":"pavucontrol",
-        "on-scroll-up":"wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
-        "on-scroll-down":"wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-up":"swayosd-client --output-volume -5",
+        "on-scroll-down":"swayosd-client --output-volume +5 --max-volume 100",
         "smooth-scrolling-threshold":1
     },
     "hyprland/workspaces":{
         "format":"{icon}",
         "on-click":"activate",
         "all-outputs": true,
-        "persistent-workspaces": {
-            "1": [],
-            "2": [],
-            "3": [],
-            "4": []
-        },
         "format-icons":{
             "urgent":"",
             "active":"",
             "default":"",
             "empty":"",
-            "hidden":"",
-            "persistent": ""
+            "hidden":""
         }
-    },
-    "wlr/taskbar":{
-        "format":"{icon} {name} ",
-        "icon-size":16,
-        "all-outputs":false,
-        "tooltip-format":"{title}",
-        "on-click":"activate",
-        "on-click-middle":"close",
-        "ignore-list":[
-            "wofi"
-        ]
     },
     "custom/launcher":{
         "format":"🚀",
@@ -195,16 +156,18 @@
             "default":"",
             "spotify":""
         },
-        "on-click":"playerctl -p playerctld play-pause",
+        "on-click":"playerctl play-pause",
         "smooth-scrolling-threshold":10,
-        "exec":"~/.config/hypr/scripts/mediaplayer.py 2> /dev/null"
+        "exec":"~/.config/hypr/scripts/mediaplayer.py",
+        "restart-interval":5
     },
     "custom/media-previous":{
         "format":"󰙣",
         "escape":true,
         "tooltip":false,
-        "on-click":"playerctl -p playerctld previous",
-        "exec":"~/.config/hypr/scripts/mediaplayer.py --status 2> /dev/null"
+        "on-click":"playerctl previous",
+        "exec":"~/.config/hypr/scripts/mediaplayer.py --status",
+        "restart-interval":5
     },
     "custom/media-play-pause":{
         "format":"{icon}",
@@ -215,16 +178,18 @@
             "Playing":"󰏥",
             "Paused":""
         },
-        "on-click":"playerctl -p playerctld play-pause",
-        "exec":"~/.config/hypr/scripts/mediaplayer.py --status 2> /dev/null",
+        "on-click":"playerctl play-pause",
+        "exec":"~/.config/hypr/scripts/mediaplayer.py --status",
+        "restart-interval":5,
         "exec-on-event":true
     },
     "custom/media-next":{
         "format":"󰙡",
         "escape":true,
         "tooltip":false,
-        "on-click":"playerctl -p playerctld next",
-        "exec":"~/.config/hypr/scripts/mediaplayer.py --status 2> /dev/null"
+        "on-click":"playerctl next",
+        "exec":"~/.config/hypr/scripts/mediaplayer.py --status",
+        "restart-interval":5
     },
     "group/media":{
         "orientation":"horizontal",
@@ -321,8 +286,7 @@
         "modules":[
             "custom/utility",
             "custom/wlsunset",
-            "custom/change_wallpaper",
-            "custom/toggle_dark_light_theme",
+            "custom/change_wallpaper"
         ],
         "drawer":{
             "transition-duration":300,
@@ -331,8 +295,7 @@
         }
     },
     "custom/utility": {
-        "format": "󰌨",
-        "return-type": "json"
+        "format": "󰌨"
     },
     "custom/wlsunset":{
         "format": "󱩌 {text}",
@@ -342,15 +305,11 @@
     },
     "custom/change_wallpaper":{
         "format": " change",
-        "exec": "~/.config/hypr/scripts/random_wallpaper.sh",
+        // New wallpaper every 30 min, but not at startup: awww-daemon restores
+        // the last one at login. The echo shows the button and makes the loop
+        // exit (before changing anything) once waybar is gone.
+        "exec": "echo change; while sleep 1800; do echo change || exit; ~/.config/hypr/scripts/random_wallpaper.sh > /dev/null; done",
         "on-click": "~/.config/hypr/scripts/random_wallpaper.sh",
-        "interval": 1800,
-    },
-    "custom/toggle_dark_light_theme":{
-        "format": "󰔎 toggle",
-        "exec": "~/.config/hypr/scripts/wlsunset.sh status",
-        "on-click": "~/.config/hypr/scripts/wlsunset.sh toggle",
-        "return-type": "json"
     },
     "custom/notification": {
         "tooltip": false,

@@ -7,7 +7,6 @@
     "position": "top",
     "spacing": 0,
     "fixed-center": true,
-    "ipc": true,
     "reload_style_on_change": true,
 
     "modules-left": [

@@ -4,7 +4,6 @@
   font-family: "LigaSFMono Nerd Font";
   font-weight: bold;
   min-height: 0;
-  /* set font-size to 100% if font scaling is set to 1.00 using nwg-look */
   font-size: 16px;
   /* color: @foreground; */
   font-feature-settings: '"zero", "ss01", "ss02", "ss03", "ss04", "ss05", "cv31"';
@@ -32,27 +31,6 @@ tooltip {
 tooltip label {
   padding: 5px;
 }
-
-/*-----module groups----*/
-/* .modules-right { */
-/*     background-color: rgba(0, 0, 0, 0.6); */
-/*     border: 0px solid #b4befe; */
-/*     border-radius: 10px; */
-/* } */
-
-/* .modules-center { */
-/*     background-color: rgba(0, 0, 0, 0.6); */
-/*     border: 0px solid #b4befe; */
-/*     border-radius: 10px; */
-/* } */
-
-/* .modules-left { */
-/*     background-color: rgba(0, 0, 0, 0.6); */
-/*     border: 0px solid #b4befe; */
-/*     border-radius: 10px; */
-/*     */
-/* } */
-
 
 
 #workspaces button {
@@ -88,20 +66,13 @@ tooltip label {
 #temperature,
 #pulseaudio,
 #backlight,
-#window,
-#taskbar,
-#taskbar button,
 #workspaces,
-#custom-light_dark,
 #custom-launcher,
 #custom-power,
-#custom-power,
-#custom-lock,
 #custom-change_wallpaper,
 #connection,
 #utilities,
-#custom-notification,
-#idle_inhibitor {
+#custom-notification {
   color: #ffffff;
   border-radius: 10px;
   padding: 0px 10px;
@@ -121,12 +92,6 @@ tooltip label {
   color: #ff6347;
   padding-left: 12px;
   padding-right: 15px;
-}
-
-#custom-lock {
-  color: #ABE1FA;
-  padding-left: 13px;
-  padding-right: 13px;
 }
 
 /* This controls the css of the whole group/media */
@@ -165,15 +130,12 @@ tooltip label {
 }
 
 #custom-wlsunset,
-#custom-change_wallpaper,
-#custom-toggle_dark_light_theme {
+#custom-change_wallpaper {
   font-size: 18px;
-  /* padding: 0px 10px 0px 00px; */
   margin: 0px 10px 0px 00px;
 }
 
 #custom-wlsunset {
-  font-size: 18px;
   padding: 0px 10px 0px 00px;
 }
 
@@ -187,10 +149,6 @@ tooltip label {
 
 #pulseaudio {
   color: #70e6c2;
-}
-
-#pulseaudio.microphone {
-  color: #ffc0cb;
 }
 
 #network {
@@ -218,10 +176,6 @@ tooltip label {
   to {
     color: #000000;
   }
-}
-
-#taskbar button.active {
-  background-color: #7f849c;
 }
 
 #battery.critical:not(.charging) {

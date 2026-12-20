@@ -1,33 +1,23 @@
 #!/bin/bash
+# Set a random wallpaper from ~/wallpapers and recolour the desktop from it.
 
-cd ~/wallpapers
+cd ~/wallpapers || exit 1
 
-PICS=($(find . -type f \( -name "*.jpg" -o -name "*.jpeg" -o -name "*.png" -o -name "*.gif" \)))
+mapfile -d '' PICS < <(find . -type f \( -name "*.jpg" -o -name "*.jpeg" -o -name "*.png" -o -name "*.gif" \) -print0)
+
+if [ ${#PICS[@]} -eq 0 ]; then
+    echo "No wallpapers in ~/wallpapers" >&2
+    exit 1
+fi
 
 RANDOM_PIC=${PICS[$RANDOM % ${#PICS[@]}]}
 
-echo $RANDOM_PIC
-# Transition config
+echo "$RANDOM_PIC"
 
-FPS=144
+# Colour scheme from the wallpaper, without terminal colour sequences
+wallust run --skip-sequences "$RANDOM_PIC"
 
-transitions=("wipe")
+awww img --transition-type wipe --transition-fps 144 --transition-duration 10 "$RANDOM_PIC"
 
-rand=$(($RANDOM % ${#transitions[@]}))
-
-TYPE=${transitions[$rand]}
-
-DURATION=10
-
-SWWW_PARAMS="--transition-fps $FPS --transition-type $TYPE --transition-duration $DURATION"
-
-current_monitor=$(hyprctl -j activeworkspace | jq .monitor | tr -d '"')
-
-# Run wallust to get color scheme from the wallpaper, bit skip setting
-# terminal sequences (aka. terminal colors)
-wallust run --skip-sequences $RANDOM_PIC
-
-awww img $SWWW_PARAMS $RANDOM_PIC
-
-# Restart programs to refresh new theme
+# Reload swaync so it picks up the new colours
 swaync-client -rs

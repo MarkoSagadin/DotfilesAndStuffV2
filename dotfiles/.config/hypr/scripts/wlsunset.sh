@@ -13,10 +13,7 @@ function start() {
     location=${location:-"off"}
 
     if [ "${location}" = "on" ]; then
-        CONTENT=$(curl https://api.ipbase.com/v1/json/)
-        echo $CONTENT
-        echo $temp_low
-        echo $temp_high
+        CONTENT=$(curl -s https://api.ipbase.com/v1/json/)
         content_longitude=$(echo $CONTENT | jq '.longitude // empty')
         longitude=${content_longitude:-"${longitude}"}
         content_latitude=$(echo $CONTENT | jq '.latitude // empty')
@@ -54,8 +51,9 @@ case $1'' in
             tooltip="Night light off"
         fi
 
-        printf '{"text":"%s", "tooltip":"%s", "class":"%s"}\n' "$text" "$tooltip" "$text"
-        sleep 0.3
+        # Exit when waybar closes the pipe, instead of looping forever
+        printf '{"text":"%s", "tooltip":"%s", "class":"%s"}\n' "$text" "$tooltip" "$text" 2>/dev/null || exit 0
+        sleep 1
     done
     ;;
 esac

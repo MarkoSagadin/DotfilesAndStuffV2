@@ -2,13 +2,12 @@
 import gi
 
 gi.require_version("Playerctl", "2.0")
-from gi.repository import Playerctl, GLib
+from gi.repository import Playerctl, GLib, Gio
 from gi.repository.Playerctl import Player
 import argparse
 import logging
 import sys
 import signal
-import gi
 import json
 import os
 from typing import List
@@ -57,13 +56,58 @@ class PlayerManager:
         logger.info("Starting main loop")
         self.loop.run()
 
-    def init_player(self, player):
-        logger.info(f"Initialize new player: {player.name}")
-        player = Playerctl.Player.new_from_name(player)
-        player.connect("playback-status", self.on_playback_status_changed, None)
-        player.connect("metadata", self.on_metadata_changed, None)
-        self.manager.manage_player(player)
+    @staticmethod
+    def player_ready(player_name):
+        """True when the player answers on D-Bus.
+
+        A starting app (e.g. Spotify) claims its D-Bus name before its player
+        interface answers. Handing such a player to playerctl makes libplayerctl
+        abort the whole script (a fatal "could not get metadata" error that
+        Python can't catch), which left the waybar module empty."""
+        try:
+            Gio.bus_get_sync(Gio.BusType.SESSION).call_sync(
+                "org.mpris.MediaPlayer2." + player_name.instance,
+                "/org/mpris/MediaPlayer2",
+                "org.freedesktop.DBus.Properties",
+                "Get",
+                GLib.Variant("(ss)", ("org.mpris.MediaPlayer2.Player", "Metadata")),
+                None,
+                Gio.DBusCallFlags.NONE,
+                1000,
+                None,
+            )
+            return True
+        except GLib.Error as e:
+            logger.info(f"{player_name.name} not ready: {e.message}")
+            return False
+
+    def init_player(self, player_name, attempt=1):
+        logger.info(f"Initialize new player: {player_name.name} (attempt {attempt})")
+        if not self.player_ready(player_name):
+            if attempt < 30:
+                GLib.timeout_add_seconds(1, self.retry_init_player, player_name, attempt + 1)
+            else:
+                logger.warning(f"Giving up on {player_name.name}, it never answered")
+            return
+        try:
+            player = Playerctl.Player.new_from_name(player_name)
+            player.connect("playback-status", self.on_playback_status_changed, None)
+            player.connect("metadata", self.on_metadata_changed, None)
+            self.manager.manage_player(player)
+        except GLib.Error as e:
+            logger.warning(f"Could not watch {player_name.name}: {e.message}")
+            return
         self.on_metadata_changed(player, player.props.metadata)
+        # Some players publish the track a moment after appearing: look again
+        GLib.timeout_add_seconds(2, self.refresh_output)
+
+    def retry_init_player(self, player_name, attempt):
+        self.init_player(player_name, attempt)
+        return False  # run once
+
+    def refresh_output(self):
+        self.show_most_important_player()
+        return False  # run once
 
     def get_players(self) -> List[Player]:
         return self.manager.props.players
@@ -120,8 +164,8 @@ class PlayerManager:
         logger.debug(f"Metadata changed for player {player.props.player_name}")
         player_name = player.props.player_name
         artist = player.get_artist()
-        title = player.get_title()
-        title = title.replace("&", "&amp;")
+        # "or": some players report no title; waybar's "escape": true already escapes &
+        title = player.get_title() or ""
 
         track_info = ""
         if (
@@ -192,7 +236,7 @@ def parse_arguments():
     # Increase verbosity with every occurrence of -v
     parser.add_argument("-v", "--verbose", action="count", default=0)
 
-    parser.add_argument("-x", "--exclude", "- Comma-separated list of excluded player")
+    parser.add_argument("-x", "--exclude", help="Comma-separated list of excluded players")
 
     # Define for which player we"re listening
     parser.add_argument("--player")
@@ -208,9 +252,10 @@ def main():
     # Initialize logging
     if arguments.enable_logging:
         logfile = os.path.join(
-            os.path.dirname(os.path.realpath(__file__)), "media-player.log"
+            os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "waybar-mediaplayer.log"
         )
         logging.basicConfig(
+            filename=logfile,
             level=logging.DEBUG,
             format="%(asctime)s %(name)s %(levelname)s:%(lineno)d %(message)s",
         )
