@@ -1,4 +1,4 @@
-# Stable, colon-free aliases for the two GPUs in this laptop.
+# Stable, colon-free aliases for the two GPUs of an AMD + NVIDIA laptop.
 #
 # Why this exists:
 #   Hyprland/aquamarine's AQ_DRM_DEVICES is a COLON-separated list. The stock
@@ -8,11 +8,15 @@
 #   Meanwhile /dev/dri/cardN numbering is not stable across boots.
 #   These aliases are both stable and colon-free.
 #
-# Install to: /etc/udev/rules.d/61-gpu-alias.rules
-# Consumed by: AQ_DRM_DEVICES in ~/.config/hypr/hyprland.lua
+# Install (then reboot, or run: sudo udevadm trigger):
+#   sudo cp 61-gpu-alias.rules /etc/udev/rules.d/
+# Use with: AQ_DRM_DEVICES=/dev/dri/amdgpu:/dev/dri/nvidiagpu in ~/.config/uwsm/env
+# The PCI addresses below are for an HP Omen (AMD + NVIDIA), check yours with:
+#   ls -l /dev/dri/by-path/
 #
 #   0000:06:00.0 = AMD Renoir iGPU  -> drives eDP-1 (laptop panel), boot_vga
 #   0000:01:00.0 = NVIDIA GTX 1650Ti -> drives HDMI-A-1 / DP outputs
 
 SUBSYSTEM=="drm", KERNEL=="card*", KERNELS=="0000:06:00.0", SYMLINK+="dri/amdgpu"
 SUBSYSTEM=="drm", KERNEL=="card*", KERNELS=="0000:01:00.0", SYMLINK+="dri/nvidiagpu"
+SUBSYSTEM=="drm", KERNEL=="card*", KERNELS=="0000:04:00.0", SYMLINK+="dri/amdgpu"
