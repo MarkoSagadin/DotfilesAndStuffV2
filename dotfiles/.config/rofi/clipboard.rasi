@@ -1,0 +1,103 @@
+/* Clipboard history (ALT+C), used by ~/.config/hypr/scripts/clipboard.sh */
+@import "default.rasi"
+
+configuration {
+    show-icons: true;
+    hover-select: true;
+}
+
+/* Rofi paints widgets white unless told otherwise; window, inputbar and the
+   selected row get their colours from default.rasi (more specific selectors). */
+* {
+    background-color: transparent;
+}
+
+window {
+    location: center;
+    width: 960px;
+    border-radius: 30px;
+    border: 2px;
+}
+
+mainbox {
+    children: [ "inputbar", "message", "listview" ];
+}
+
+inputbar {
+    font: @font-tiny;
+    border-radius: 12px;
+    spacing: 10px;
+    padding: 14px;
+    margin: 20px 20px 0px 20px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    padding: 0px 0px 0px 5px;
+    font: @font-medium;
+}
+
+entry {
+    font: @font-small;
+    padding: 5px 0px 5px 18px;
+    placeholder: "Search clipboard";
+}
+
+prompt,
+entry,
+element-icon,
+element-text {
+    vertical-align: 0.5;
+}
+
+/* Key hints under the search field */
+message {
+    background-color: transparent;
+    margin: 10px 30px 0px 30px;
+}
+
+textbox {
+    font: "LigaSFMono Nerd Font 11";
+    background-color: transparent;
+    text-color: @foreground;
+    horizontal-align: 0.5;
+}
+
+listview {
+    lines: 10;
+    columns: 1;
+    fixed-height: true;
+    scrollbar: true;
+    margin: 16px 10px 20px 10px;
+}
+
+scrollbar {
+    handle-width: 4px;
+    handle-color: @main-color-a80;
+    background-color: transparent;
+    margin: 0px 4px 0px 0px;
+}
+
+element {
+    /* default.rasi uses @font-big (40) for menus with only a few items */
+    font: "LigaSFMono Nerd Font 13";
+    border-radius: 12px;
+    margin: 0px 10px;
+    padding: 8px 16px;
+    spacing: 14px;
+}
+
+/* Image entries show a thumbnail, text entries a document icon (set by the script) */
+element-icon {
+    size: 40px;
+}
+
+element-text {
+    text-color: inherit;
+}
+
+/* Shown when the history is empty or nothing matches the search */
+error-message {
+    padding: 20px;
+    background-color: @main-color-a30;
+}

@@ -1,0 +1,5 @@
+/* swayosd (volume/brightness indicator): solid background instead of the
+   default 80% opaque one. Applied on top of the default style. */
+window#osd {
+  background: @theme_bg_color;
+}

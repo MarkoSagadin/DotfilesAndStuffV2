@@ -1,0 +1,46 @@
+# Session environment for the "Hyprland (uwsm)" login session.
+#
+# Why here and not in hyprland.lua (hl.env)?
+# uwsm reads this file at login and exports it to the systemd user session.
+# Most of the desktop runs as systemd user services (waybar, swaync, hypridle,
+# swayosd, hyprpolkitagent and Ghostty via app-com.mitchellh.ghostty.service),
+# and those only see variables set here. hl.env only reaches Hyprland itself
+# and the programs it launches directly.
+#
+# Plain shell syntax; changes apply after logging out and back in.
+# Docs: https://github.com/Vladimir-csp/uwsm
+
+# Qt (e.g. flameshot): native Wayland (fall back to X11), no client-side
+# decorations, follow the GTK theme (qt6-gtk-platformtheme, no qt6ct needed).
+export QT_QPA_PLATFORM="wayland;xcb"
+export QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+export QT_QPA_PLATFORMTHEME=gtk3
+
+# Electron apps (VS Code, Slack, ...): use Wayland when available.
+export ELECTRON_OZONE_PLATFORM_HINT=auto
+
+# GTK: no GTK_THEME. It overrides libadwaita styling (e.g. Ghostty popups lose
+# their background). Dark mode comes from gtk-3.0/gtk-4.0 settings.ini and the
+# gsettings color-scheme instead.
+
+# Cursor: the ONLY place to set theme and size. Everything else copies these:
+#   - Hyprland (HYPRCURSOR_*), below
+#   - GTK apps (gsettings cursor-theme/cursor-size), set from these by
+#     hyprland.lua at startup
+# phinger-cursors v2 from GitHub, installed to ~/.local/share/icons by the
+# 26.04 install script (the apt package is the old v1.1 design). Variants:
+# phinger-cursors-dark, phinger-cursors-light and their -left versions.
+# Sizes with sharp images: 24, 32, 48, 64, 72, 96, 128.
+export XCURSOR_THEME=phinger-cursors-dark
+export XCURSOR_SIZE=32
+# No hyprcursor build of phinger, so Hyprland uses the XCursor one
+export HYPRCURSOR_THEME=$XCURSOR_THEME
+export HYPRCURSOR_SIZE=$XCURSOR_SIZE
+
+# SSH agent provided by gcr (GNOME keyring), so ssh/git find the keys.
+export SSH_AUTH_SOCK=${XDG_RUNTIME_DIR}/gcr/ssh
+
+# Deliberately not set: QT_AUTO_SCREEN_SCALE_FACTOR (no effect in Qt 6),
+# XDG_PICTURES_DIR and HYPRSHOT_DIR (hyprshot isn't used, flameshot is).
+# hyprbuntu appends any of its variables whose names are missing from this
+# file, so they stay named here.
