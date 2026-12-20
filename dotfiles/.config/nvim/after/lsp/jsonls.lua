@@ -15,14 +15,8 @@ return {
 			schemas = schemas,
 		},
 	},
-	setup = {
-		commands = {
-			Format = {
-				function()
-					vim.lsp.buf.range_formatting({}, { 0, 0 }, { vim.fn.line("$"), 0 })
-				end,
-			},
-		},
-	},
-	server_capabilities = { documentFormattingProvider = false },
+	-- Formatting is done by conform.nvim instead
+	on_init = function(client)
+		client.server_capabilities.documentFormattingProvider = false
+	end,
 }

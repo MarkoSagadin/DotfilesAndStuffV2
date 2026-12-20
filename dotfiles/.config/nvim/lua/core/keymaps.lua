@@ -34,7 +34,10 @@ keymap("n", "<Right>", ":vertical resize -2<cr>")
 
 -- Open and close Nvim Tree
 keymap("n", "<C-c>", ":NvimTreeToggle<cr>", "Toggle NvimTree")
-keymap("n", "-", ":Oil<cr>", "Open parent directory")
+
+-- Comments, with Neovim's built-in gc/gcc (remap: those are mappings themselves)
+vim.keymap.set("n", "<leader>ll", "gcc", { remap = true, desc = "Comment toggle current line" })
+vim.keymap.set({ "n", "x" }, "<leader>l", "gc", { remap = true, desc = "Comment toggle linewise" })
 
 -- Telescope mappings
 keymap("n", "<C-p>", ":lua require('utils').project_files()<cr>", "Find files (Telescope)")
@@ -79,8 +82,6 @@ keymap("n", "<leader>c", "<Cmd>LspClangdSwitchSourceHeader<CR>", "Switch source/
 
 -- Diagnostics
 keymap("n", "gl", "<cmd>lua vim.diagnostic.open_float()<cr>", "Line diagnostics (LSP)")
-keymap("n", "]d", "<cmd>lua vim.diagnostic.goto_next({buffer=0})<cr>", "Go to next diagnostic (LSP)")
-keymap("n", "[d", "<cmd>lua vim.diagnostic.goto_prev({buffer=0})<cr>", "Go to previous diagnostic (LSP)")
 -- keymap("n", "<leader>lq", "<cmd>lua vim.diagnostic.setloclist()<cr>", "Diagnostic loclist (LSP)")
 
 -- keymap("n", "<F5>", ":Termdebug --iex='app/build/nrf52832_xxaa' <CR>", opts)

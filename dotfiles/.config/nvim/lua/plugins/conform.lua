@@ -6,10 +6,8 @@ return {
 		-- Define your formatters
 		formatters_by_ft = {
 			lua = { "stylua" },
-			python = {
-				-- To run the Ruff formatter.
-				"ruff_format",
-			},
+			-- Sort imports (Ruff's isort rules), then format
+			python = { "ruff_organize_imports", "ruff_format" },
 			javascript = { "prettierd" },
 			html = { "prettierd" },
 			yaml = { "prettierd" },
@@ -27,14 +25,8 @@ return {
 			lsp_format = "fallback",
 			timeout_ms = 500,
 		},
-		format_after_save = {
-			lsp_format = "fallback",
-		},
 		-- Customize formatters
 		formatters = {
-			isort = {
-				prepend_args = { "--profile", "black" },
-			},
 			stylua = {
 				prepend_args = { "--quote-style", "ForceDouble" },
 			},

@@ -42,9 +42,6 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
 	command = "wincmd L",
 })
 
--- Tell neovim where to look for python provider, startups that require python
--- tooling are faster
-vim.cmd("let g:python3_host_prog = '/usr/bin/python3'")
 
 local autocmd = vim.api.nvim_create_autocmd
 

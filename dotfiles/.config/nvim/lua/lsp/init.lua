@@ -80,20 +80,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	end,
 })
 
-vim.api.nvim_create_autocmd("BufWritePre", {
-	desc = "Organize imports and format on save",
-	pattern = { "*.py" },
-	callback = function()
-		vim.lsp.buf.code_action({
-			---@diagnostic disable-next-line: missing-fields
-			context = { only = { "source.organizeImports" } },
-			apply = true,
-		})
-		vim.lsp.buf.format({ async = false })
-		vim.cmd("w")
-	end,
-})
-
 ------------------------
 -- LSP final configure
 ------------------------

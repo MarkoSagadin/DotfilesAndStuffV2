@@ -11,7 +11,7 @@ if not vim.uv.fs_stat(lazy_path) then
 	vim.api.nvim_set_hl(0, "NormalFloat", { bg = "#1e222a" })
 
 	print("  Installing lazy.nvim & plugins ...")
-	fn.system({
+	local out = fn.system({
 		"git",
 		"clone",
 		"--filter=blob:none",

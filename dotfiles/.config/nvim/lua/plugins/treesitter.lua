@@ -96,8 +96,8 @@ return {
 			keymap_move_to_next_start("]]", "@class.outer")
 			keymap_move_to_prev_start("[[", "@class.outer")
 
-			keymap_move_to_next_start("]d", "@conditional.outer")
-			keymap_move_to_prev_start("[d", "@conditional.outer")
+			keymap_move_to_next_start("]i", "@conditional.outer")
+			keymap_move_to_prev_start("[i", "@conditional.outer")
 		end,
 	},
 }

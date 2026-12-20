@@ -11,7 +11,6 @@ opt.expandtab = true -- Convert tabs to spaces
 opt.number = true -- Set numbered lines
 opt.cursorline = true -- Highlight current line
 opt.colorcolumn = "80" -- Highlight specified column for line wrapin
-opt.wildmenu = true -- Visual autocomplete for command menu
 opt.showmatch = true -- Highlight bracket matching
 opt.fileformat = "unix" -- LF endings
 opt.splitright = true -- New vertical splits are opened to the right
@@ -30,11 +29,8 @@ opt.termguicolors = true -- Needed for proper coloring
 opt.signcolumn = "yes" -- Always show signcolumn for gitsigns
 opt.pumheight = 20 -- Limit the number of times show in popup menu
 opt.undofile = true -- Save undo history for files
-opt.termguicolors = true -- Enable 24-bit colors
-opt.inccommand = "nosplit"
 opt.clipboard = "unnamedplus" -- Enable copying to system clipboard
 vim.o.winborder = "rounded"
-vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 
 -- Disable some default providers to decrease boot-up time.
 for _, provider in ipairs({ "node", "perl", "python3", "ruby" }) do

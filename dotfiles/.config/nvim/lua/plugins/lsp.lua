@@ -2,6 +2,12 @@ return {
 	{
 		"mason-org/mason.nvim",
 		cmd = { "Mason", "MasonInstall", "MasonInstallAll", "MasonUpdate" },
+		-- Mason's tools (vale, luacheck, ...) on PATH from the start, without
+		-- loading Mason itself (slow setup): nvim-lint may lint a file opened at
+		-- startup before Mason loads ("Error running vale: ENOENT")
+		init = function()
+			vim.env.PATH = vim.fn.stdpath("data") .. "/mason/bin:" .. vim.env.PATH
+		end,
 		build = ":MasonUpdate",
 		opts_extend = { "ensure_installed" },
 		opts = {
@@ -11,18 +17,16 @@ return {
 				"stylua",
 				"luacheck",
 				"clang-format",
-				"fixjson",
 				"shfmt",
 				"cmakelang", -- cmake-format, cmake-lint, cmake
 				"vale",
 				"hadolint",
-				"markdownlint",
 				"prettierd",
 				"gofumpt",
 				-- LSPs
 				"bash-language-server",
 				"pyright",
-				"jsonld-lsp",
+				"json-lsp",
 				"yaml-language-server",
 				"clangd",
 				"cmake-language-server",

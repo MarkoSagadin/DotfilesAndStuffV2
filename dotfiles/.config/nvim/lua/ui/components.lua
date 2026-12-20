@@ -13,28 +13,6 @@ local function diff_source()
 	end
 end
 
-local function list_registered_providers_names(filetype)
-	local s = require("null-ls.sources")
-	local available_sources = s.get_available(filetype)
-	local registered = {}
-	for _, source in ipairs(available_sources) do
-		for method in pairs(source.methods) do
-			registered[method] = registered[method] or {}
-			table.insert(registered[method], source.name)
-		end
-	end
-	return registered
-end
-
--- provider argument can only be FORMATTING or DIAGNOSTICS, this function is
--- used to get the names of currenlty used formatters and linters
-local function list_registered_providers(filetype, provider)
-	local null_ls_methods = require("null-ls.methods")
-	local selected_method = null_ls_methods.internal[provider]
-	local registered_providers = list_registered_providers_names(filetype)
-	return registered_providers[selected_method] or {}
-end
-
 return {
 	mode = {
 		function()
@@ -69,7 +47,7 @@ return {
 	},
 	python_env = {
 		function()
-			local utils = require("lvim.core.lualine.utils")
+			local utils = require("ui.utils")
 			if vim.bo.filetype == "python" then
 				local venv = os.getenv("CONDA_DEFAULT_ENV")
 				if venv then
@@ -96,7 +74,8 @@ return {
 	treesitter = {
 		function()
 			local b = vim.api.nvim_get_current_buf()
-			if next(vim.treesitter.highlighter.active[b]) then
+			local active = vim.treesitter.highlighter.active[b]
+			if active and next(active) then
 				return ""
 			end
 			return ""

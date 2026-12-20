@@ -66,10 +66,4 @@ return {
 			require("telescope").load_extension("hierarchy")
 		end,
 	},
-	{
-		"nvim-telescope/telescope-frecency.nvim",
-		config = function()
-			require("telescope").load_extension("frecency")
-		end,
-	},
 }

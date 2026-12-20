@@ -42,16 +42,26 @@ return {
 		end,
 	},
 	{
-		"aserowy/tmux.nvim",
-		keys = { "<C-h>", "<C-j>", "<C-k>", "<C-l>" },
-		opts = {
-			-- We want to use this plugin only for navigation,
-			-- copy_sync feature only messes up the perfectly fine
-			-- "copy to clipboard" behavoiur.
-			copy_sync = { enable = false },
-		},
+		-- Ctrl+h/j/k/l across Neovim splits and tmux/herdr panes, as in the
+		-- vim-herdr-navigation README. The plugin is cloned by
+		-- installation_scripts/1_terminal_setup.sh.
+		"christoomey/vim-tmux-navigator",
+		lazy = false,
+		init = function()
+			vim.g.tmux_navigator_no_mappings = 1
+		end,
+		config = function()
+			dofile(vim.fn.expand("~/.local/share/vim-herdr-navigation/editor/nvim.lua"))
+		end,
 	},
-	{ "iamcco/markdown-preview.nvim", ft = "markdown", build = "cd app && yarn install" },
+	{
+		"iamcco/markdown-preview.nvim",
+		ft = "markdown",
+		build = function()
+			require("lazy").load({ plugins = { "markdown-preview.nvim" } })
+			vim.fn["mkdp#util#install"]()
+		end,
+	},
 	{
 		"nvim-lualine/lualine.nvim",
 		event = "VimEnter",
@@ -68,5 +78,6 @@ return {
 	{
 		"catgoose/nvim-colorizer.lua",
 		event = "BufReadPre",
+		opts = {},
 	},
 }
