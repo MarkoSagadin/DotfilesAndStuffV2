@@ -44,7 +44,7 @@ mozilla_deb_install() {
 
 	# Add Mozilla APT repository to sources list
 	printf "Adding Mozilla APT repository to sources list...\n"
-	echo "deb [signed-by=$keyrings_d/$asc_file] $list_url mozilla main" | sudo tee -a "$mozilla_list" > /dev/null
+	echo "deb [signed-by=$keyrings_d/$asc_file] $list_url mozilla main" | sudo tee "$mozilla_list" > /dev/null
 
 	# Update package list and install Firefox .deb package
 	sudo apt-get update && sudo apt-get install -y firefox

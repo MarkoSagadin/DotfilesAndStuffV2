@@ -4,6 +4,10 @@ set -euo pipefail
 
 . ./helper_functions.sh
 check_distro
+SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
+
+# A fresh install has stale (or no) package lists
+update
 
 remove_snap=""
 install_firefox_deb=""
@@ -13,19 +17,26 @@ if [ "$DISTRO" = "UBUNTU" ]; then
     ask_yes_no "Do you want to install Firefox as a Debian package and not as Snap package?" install_firefox_deb
 
     if [ "$remove_snap" = "Y" ]; then
-        ./support_scripts/remove_snap.sh
+        "$SCRIPT_DIR/support_scripts/remove_snap.sh"
     fi
 
     if [ "$install_firefox_deb" = "Y" ]; then
-        ./support_scripts/install_firefox_deb.sh
+        "$SCRIPT_DIR/support_scripts/install_firefox_deb.sh"
     fi
 fi
+
+# Downloads (go, llvm.sh) happen in a temporary folder, removed when the script
+# exits (also on errors)
+TMP_DIR=$(mktemp -d)
+trap 'rm -rf "$TMP_DIR"' EXIT
+cd "$TMP_DIR"
 
 #### Common section ####
 
 # Basics
 install curl \
     git \
+    git-lfs \
     tmux \
     wl-clipboard \
     tree \
@@ -52,6 +63,20 @@ install curl \
     figlet \
     lolcat \
     vim
+
+# AI coding CLIs, official installers (both update themselves)
+# Claude Code: https://code.claude.com/docs/en/setup, installs ~/.local/bin/claude
+curl -fsSL https://claude.ai/install.sh | bash
+# Codex: https://github.com/openai/codex
+# (non-interactive: otherwise it asks to start Codex in the middle of this script)
+curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
+# opencode: https://opencode.ai/docs, installs ~/.opencode/bin (PATH set in .zshrc,
+# --no-modify-path: otherwise it appends to ~/.zshrc, which is in this repo)
+curl -fsSL https://opencode.ai/v2/install | bash -s -- --no-modify-path
+
+# nvm (Node Version Manager): https://github.com/nvm-sh/nvm, installs ~/.nvm.
+# PROFILE=/dev/null: .zshrc already loads it (lazily), don't let it edit .zshrc
+PROFILE=/dev/null bash -c 'curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash'
 
 #### System specific section ####
 if [ "$DISTRO" = "MANJARO" ]; then
@@ -92,11 +117,14 @@ else
         python3-wheel \
         python3-pip \
         pipx \
-        xz-utils
+        xz-utils \
+        lua5.4 \
+        liblua5.4-dev \
+        luarocks
 
     rm kitware-archive*
 
-    # fastfetch is not in the Ubuntu 24.04 repos
+    # fastfetch from its PPA, newer than the Ubuntu package
     sudo add-apt-repository ppa:zhangsongcui3371/fastfetch -y
     install fastfetch
 
@@ -113,23 +141,6 @@ else
     curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
     install nodejs
 
-    # Same here, install latest lua
-    wget http://www.lua.org/ftp/lua-5.4.7.tar.gz
-    tar -xf lua-5.4.7.tar.gz
-    cd lua-5.4.7
-    make linux test
-    sudo make install
-    cd .. && rm -fr lua-5.4.7*
-
-    # Same here, install latest luarocks package manager
-    wget https://luarocks.org/releases/luarocks-3.11.1.tar.gz
-    tar zxpf luarocks-3.11.1.tar.gz
-    cd luarocks-3.11.1
-    ./configure --with-lua-include=/usr/local/include
-    make
-    sudo make install
-    cd .. && rm -fr luarocks-3.11.1*
-
     # Ubuntu is a stable distro, bla bla bla
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 
@@ -141,7 +152,7 @@ else
 fi
 
 # Compressed swap in RAM
-./support_scripts/setup_zram.sh
+"$SCRIPT_DIR/support_scripts/setup_zram.sh"
 
 echo ""
 echo "##########################################"
