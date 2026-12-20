@@ -61,17 +61,11 @@ alias ......="cd ../../../../.."
 
 # Consolidated PATH (deduplicated)
 export PATH=$HOME/.local/bin:$HOME/bin:$PATH
-# User gems of the newest installed Ruby (path changes with every Ruby version)
-gem_bin=($HOME/.local/share/gem/ruby/*/bin(N[-1]))
-(( $#gem_bin )) && export PATH=$PATH:$gem_bin[1]
-unset gem_bin
 export PATH=$PATH:$HOME/.cargo/bin
 export PATH=$PATH:/usr/local/go/bin
 export PATH=$PATH:$HOME/go/bin
-export PATH=$PATH:$HOME/.local/share/coursier/bin
-export PATH=$PATH:/opt/nvim-linux-x86_64/bin
 
-export PRETTIERD_DEFAULT_CONFIG="~/.prettierrc"
+export PRETTIERD_DEFAULT_CONFIG="$HOME/.prettierrc"
 
 ### Various shell functions
 # Fixes the issue where pressing delete key would print tilda character
@@ -137,23 +131,8 @@ elif [[ -d /usr/share/fzf ]]; then
 fi
 export FZF_DEFAULT_OPTS="--layout=reverse --inline-info"
 
-# Lazy-load conda - only initialize when first used
-conda() {
-  unfunction conda
-  __conda_setup="$('/home/skobec/miniconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
-  if [ $? -eq 0 ]; then
-    eval "$__conda_setup"
-  else
-    if [ -f "/home/skobec/miniconda3/etc/profile.d/conda.sh" ]; then
-      . "/home/skobec/miniconda3/etc/profile.d/conda.sh"
-    fi
-  fi
-  unset __conda_setup
-  conda "$@"
-}
-
-# opencode
-export PATH=/home/skobec/.opencode/bin:$PATH
+# opencode (installed by 0_base_system_packages.sh)
+export PATH=$HOME/.opencode/bin:$PATH
 
 # Cache zoxide init output (regenerates when zoxide binary is updated)
 _zoxide_cache="${XDG_CACHE_HOME:-$HOME/.cache}/zoxide_init.zsh"
@@ -163,17 +142,9 @@ fi
 source "$_zoxide_cache"
 unset _zoxide_cache
 
-# bun completions
-[ -s "/home/skobec/.bun/_bun" ] && source "/home/skobec/.bun/_bun"
-
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-
-# lazy load nvm
+# lazy load nvm (installed by 0_base_system_packages.sh): the first call of
+# any of these commands loads nvm, so shells start fast
 typeset -ga __lazyLoadLabels=(
-	bun
-	bunx
 	node
 	npm
 	npx

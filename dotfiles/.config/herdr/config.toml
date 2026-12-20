@@ -1,0 +1,41 @@
+onboarding = false
+# herdr (https://herdr.dev/tui/) settings. Only what differs from the defaults;
+# see all options with: herdr --default-config
+# Reload after editing: prefix+shift+r (alt+s, then shift+r), or restart herdr.
+
+[keys]
+# Prefix for herdr's own shortcuts (default ctrl+b), e.g. alt+s then c for a
+# new tab, alt+s then ? for help. ALT+S is free in Hyprland (mainMod is ALT).
+prefix = "alt+s"
+
+# Ctrl+h/j/k/l: move between Neovim splits and herdr panes as if they were one
+# app, like vim-tmux-navigator does in tmux. Needs the vim-herdr-navigation
+# plugin, linked by installation_scripts/1_terminal_setup.sh:
+#   herdr plugin link ~/.local/share/vim-herdr-navigation
+# The Neovim side is in nvim's lua/plugins/essentials.lua (vim-tmux-navigator spec).
+# Note: in a plain shell these keys now move panes instead of clear-screen
+# (ctrl+l) and kill-line (ctrl+k), same as in tmux.
+
+[[keys.command]]
+key = "ctrl+h"
+type = "plugin_action"
+command = "vim-herdr-navigation.left"
+description = "navigate left (vim/herdr)"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "plugin_action"
+command = "vim-herdr-navigation.down"
+description = "navigate down (vim/herdr)"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "plugin_action"
+command = "vim-herdr-navigation.up"
+description = "navigate up (vim/herdr)"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "plugin_action"
+command = "vim-herdr-navigation.right"
+description = "navigate right (vim/herdr)"
