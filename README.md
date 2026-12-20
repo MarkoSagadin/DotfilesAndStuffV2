@@ -47,16 +47,14 @@ This repository contains two categories of files:
 ## Git
 
 `~/.gitconfig` is linked to this repo and holds no personal data. It includes
-`~/.gitconfig-local`, which is not in the repo. Log in with `gh auth login` and
+`~/.gitconfig-local`, which is not in the repo. GitHub credentials already come
+from `gh` (set in `~/.gitconfig`). Log in with `gh auth login` and
 `glab auth login`, then create it:
 
 ```ini
 [user]
     name = Your Name
     email = you@example.com
-[credential "https://github.com"]
-    helper =
-    helper = !gh auth git-credential
 [credential "https://gitlab.com"]
     helper =
     helper = !glab auth git-credential
